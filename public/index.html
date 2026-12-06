@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Secure Notes</h1>
+    <nav id="nav" class="hidden">
+      <button data-view="notes">My notes</button>
+      <button data-view="posts">Posts</button>
+      <button data-view="profile">Profile</button>
+      <button data-view="users" class="admin">Users</button>
+      <button data-view="allNotes" class="admin">All notes</button>
+      <button data-view="interests" class="admin">Interests</button>
+      <span id="who"></span>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <p id="msg"></p>
+
+  <main>
+
+  <!-- Auth -->
+  <section id="auth">
+    <form id="loginForm">
+      <h2>Log in</h2>
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="password" type="password" placeholder="Password" required />
+      <button>Log in</button>
+    </form>
+    <form id="registerForm">
+      <h2>Create an account</h2>
+      <input name="name" placeholder="Name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="password" type="password" placeholder="Password, at least 6 characters" required />
+      <input name="interests" placeholder="Interests, separated by commas" />
+      <button>Create account</button>
+    </form>
+  </section>
+
+  <!-- My notes -->
+  <section id="notes" class="view hidden">
+    <h2>My notes</h2>
+    <form id="noteForm">
+      <input type="hidden" name="id" />
+      <input name="title" placeholder="Title" required />
+      <textarea name="content" placeholder="Write your note"></textarea>
+      <div class="row"><button>Save note</button><button type="button" id="noteCancel" class="secondary">Clear</button></div>
+    </form>
+    <div id="notesList"></div>
+    <div class="pager" id="notesPager"></div>
+  </section>
+
+  <!-- Posts -->
+  <section id="posts" class="view hidden">
+    <h2 id="postsTitle">Posts</h2>
+    <button id="postsBack" class="secondary small hidden">Back to all posts</button>
+    <form id="postForm">
+      <input name="title" placeholder="Post title" required />
+      <textarea name="body" placeholder="Everyone can read posts"></textarea>
+      <div class="row"><button>Publish</button></div>
+    </form>
+    <div id="postsList"></div>
+    <div class="pager" id="postsPager"></div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="view hidden">
+    <h2>Profile</h2>
+    <form id="profileForm">
+      <label class="meta">Name</label>
+      <input name="name" placeholder="Name" required />
+      <label class="meta">Interests</label>
+      <input name="interests" placeholder="e.g. chess, reading" />
+      <div class="row"><button>Update profile</button></div>
+    </form>
+  </section>
+
+  <!-- Admin: users -->
+  <section id="users" class="view hidden">
+    <h2>Users</h2>
+    <form id="userForm">
+      <input type="hidden" name="id" />
+      <input name="name" placeholder="Name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="password" type="password" placeholder="New password, leave empty to keep" />
+      <select name="role"><option value="user">User</option><option value="admin">Admin</option></select>
+      <input name="interests" placeholder="Interests, separated by commas" />
+      <div class="row"><button>Save user</button><button type="button" id="userCancel" class="secondary">Clear</button></div>
+    </form>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Interests</th><th></th></tr></thead>
+      <tbody id="usersList"></tbody>
+    </table></div>
+    <div class="pager" id="usersPager"></div>
+  </section>
+
+  <!-- Admin: all notes -->
+  <section id="allNotes" class="view hidden">
+    <h2>All notes</h2>
+    <div id="allNotesList"></div>
+    <div class="pager" id="allNotesPager"></div>
+  </section>
+
+  <!-- Admin: interests aggregation -->
+  <section id="interests" class="view hidden">
+    <h2>Users by interest</h2>
+    <div id="interestsList"></div>
+    <div class="pager" id="interestsPager"></div>
+  </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
