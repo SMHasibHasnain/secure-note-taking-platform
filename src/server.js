@@ -27,9 +27,22 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Server error' });
 });
 
+// If ADMIN_EMAIL and ADMIN_PASSWORD are set, make sure that admin exists.
+// Saves running the seed script by hand on a hosted database.
+async function ensureAdmin() {
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) return;
+  const User = require('./models/User');
+  const email = ADMIN_EMAIL.toLowerCase().trim();
+  if (await User.exists({ email })) return;
+  await User.create({ name: 'Admin', email, password: ADMIN_PASSWORD, role: 'admin' });
+  console.log(`Created admin ${email}`);
+}
+
 const PORT = process.env.PORT || 3000;
 mongoose
   .connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/secure_notes')
+  .then(ensureAdmin)
   .then(() => app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`)))
   .catch((err) => {
     console.error('MongoDB connection failed:', err.message);
